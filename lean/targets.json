@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0c9e2c4d56832cb5cda15495516612b9a69c9c443333783bcf85b8eed57901ad",
-      "source": {
-        "revision": "247ae2a30c80fdf995e84855ff4481b7a9635b2c",
-        "path": "README.md",
-        "sha256": "aee136e631c081d162ced010b8be7851b27308092e10087e1124f3b65b34495c",
-        "authors": [
-          "José Miguel Serradilla-Merinero"
-        ],
-        "locator": "Section 8, Question 8.1, first clause, p. 18.",
-        "prior_credit": "José Miguel Serradilla-Merinero posed the fixed-depth monotonicity question and reported exhaustive counts through genus 32 in Remark 6.5."
-      },
       "reading": {
         "en": {
           "statement": "Prove that for every genus $g\\ge 3$ and every positive integer depth $r$, the tri-ordinarization counts satisfy\n$$\nt_{g,r}\\le t_{g+1,r}.\n$$",
@@ -35,7 +23,43 @@
           "title": "固定深度下三阶普通化计数的单调性",
           "value": "证明三阶普通化计数在每个固定正深度下随亏格增加而不减。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The genus bound permits three gap witnesses and makes $g-2$ agree with ordinary subtraction. Equality at $m=g-2$ is allowed. The multiplicity contributes to the depth, so eligible semigroups have depth at least one. A positive depth may have count zero.",
+        "correspondence": {
+          "conclusion": "For each admissible $g$ and $r$, the count at genus $g$ is at most the count at genus $g+1$, with exactly the same depth $r$ on both sides.",
+          "correspondence": "The frozen target's SHA-256 matches the review context, and its bytes match the stored Lean statement and approved candidate. The stored English title, statement, source and assumptions match the frozen README. The stored Chinese title, statement, source and assumptions preserve the same mathematical conditions and credit. Both statements render the author's question as a request for proof on the natural domain.",
+          "definitions": "A numerical semigroup is a cofinite additive submonoid of the nonnegative integers. Genus is the gap count. Depth is the number of positive elements through $g-2$, inclusive, for a semigroup in the natural domain with valid $T_3$.",
+          "hypotheses": "Both genera use the natural-domain test $m\\le g-2$ with their own genus parameter and require the swap of the least positive member for the third-largest gap to be closed under addition. The comparison is universal for $g\\ge3$ and $r\\ge1$.",
+          "reviewer": "site-review-dbbI-Qr4fOEp0dfHvmjX5SGU4TzoRjTiujIALEBi70E",
+          "scope": "The first clause of Question 8.1 concerns monotonicity at fixed positive depth. The second clause concerns eventual stabilization at a fixed deficit below maximum depth.",
+          "source_statement": "The first question in Section 8, Question 8.1, p. 18 of arXiv:2612.26281v1 reads, “Is $t_{g,r}\\le t_{g+1,r}$ for all $g$ and $r$ (Remark 6.5)?” Section 6, pp. 13–14, supplies the domain and the count in equation (1)."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines the count and closed proposition in that file. The source definitions are in Section 2, Definition 2.2 and Section 6.",
+        "domains": "The carrier, gaps, multiplicity, genus, depth and count use the nonnegative integers. The outer comparison ranges over genera at least three and strictly positive integer depths. For each pair the family consists of semigroups as elements.",
+        "evidence": {
+          "audit_sha256": "31dae55238af266bd5bd949b52df771b82e37da6b6cd4ea8875e216c24dcd413",
+          "owner_pull_request": 1,
+          "proposal_sha256": "54b3b36dc8dadbf07b176b5e9a215347d0db8a705a1f7227eeb52abd8c5df71d"
+        },
+        "nonvacuity": "A gap $n$ forces one gap in each of the $\\lfloor n/2\\rfloor+1$ disjoint unordered summand pairs of $n$, so all gaps lie below $2g$. Thus the family at a fixed genus is finite. Theorem 6.4 gives count one at depth four in genera twelve and thirteen, so the comparison includes genuinely populated families.",
+        "preparer": "site-publication-247ae2a30c80fdf995e84855ff4481b7a9635b2c",
+        "reviewer": "site-review-dbbI-Qr4fOEp0dfHvmjX5SGU4TzoRjTiujIALEBi70E",
+        "source_sha256": "aee136e631c081d162ced010b8be7851b27308092e10087e1124f3b65b34495c",
+        "target_digest": "0c9e2c4d56832cb5cda15495516612b9a69c9c443333783bcf85b8eed57901ad"
+      },
+      "source": {
+        "authors": [
+          "José Miguel Serradilla-Merinero"
+        ],
+        "locator": "Section 8, Question 8.1, first clause, p. 18.",
+        "path": "README.md",
+        "prior_credit": "José Miguel Serradilla-Merinero posed the fixed-depth monotonicity question and reported exhaustive counts through genus 32 in Remark 6.5.",
+        "revision": "247ae2a30c80fdf995e84855ff4481b7a9635b2c",
+        "sha256": "aee136e631c081d162ced010b8be7851b27308092e10087e1124f3b65b34495c"
+      },
+      "state": "ready",
+      "target_digest": "0c9e2c4d56832cb5cda15495516612b9a69c9c443333783bcf85b8eed57901ad"
     }
   }
 }
