@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A numerical semigroup is an additive submonoid $S$ of $\\mathbb N_0$ with finite complement. Its genus is the number of gaps $g=\\#(\\mathbb N_0\\setminus S)$ and its multiplicity $m$ is its least positive element. For $g\\ge3$, write $F_1>F_2>F_3$ for its three largest gaps. The count $t_{g,r}$ includes exactly the semigroups of genus $g$ with $m\\le g-2$ for which $(S\\setminus\\{m\\})\\cup\\{F_3\\}$ is a numerical semigroup and $\\#\\{s\\in S:0<s\\le g-2\\}=r$. The swap already contains zero and has finite complement, so its validity is equivalent to additive closure.",
+      "id": "eligibility-and-count",
+      "lean_fragment": "/-- The complement of the additive submonoid in the nonnegative integers. -/\ndef serradillaGaps (S : AddSubmonoid ℕ) : Set ℕ :=\n  {n | n ∉ S}\n\n/-- Section 6 counts the positive members through genus minus two, inclusive. -/\ndef serradillaDepthSet (S : AddSubmonoid ℕ) (g : ℕ) : Set ℕ :=\n  {n | 0 < n ∧ n ≤ g - 2 ∧ n ∈ S}\n\n/-- Eligibility for the serradillaCount in Section 6. -/\ndef serradillaEligible (g r : ℕ) (S : AddSubmonoid ℕ) : Prop :=\n  ((serradillaGaps S).Finite ∧ (serradillaGaps S).ncard = g) ∧ (serradillaDepthSet S g).ncard = r ∧\n    ∃ m F1 F2 F3 : ℕ,\n      IsLeast {n : ℕ | 0 < n ∧ n ∈ S} m ∧ m ≤ g - 2 ∧\n      (F3 < F2 ∧ F2 < F1 ∧ F1 ∉ S ∧ F2 ∉ S ∧ F3 ∉ S ∧\n        ∀ n : ℕ, F3 < n → n ∉ S → n = F1 ∨ n = F2) ∧\n      (let T := insert F3 ((S : Set ℕ) \\ {m})\n       ∀ a b : ℕ, a ∈ T → b ∈ T → a + b ∈ T)\n\n/-- The number of serradillaEligible semigroups of genus g and depth r. -/\nnoncomputable def serradillaCount (g r : ℕ) : ℕ :=\n  Set.ncard {S : AddSubmonoid ℕ | serradillaEligible g r S}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every genus $g\\ge 3$ and every positive integer depth $r$, the tri-ordinarization counts satisfy\n$$\nt_{g,r}\\le t_{g+1,r}.\n$$",
+      "id": "fixed-depth-monotonicity",
+      "lean_fragment": "/-- Question 8.1, first clause, in arXiv:2612.26281v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ g r : ℕ, 3 ≤ g → 0 < r →\n    serradillaCount g r ≤ serradillaCount (g + 1) r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-247ae2a30c80fdf995e84855ff4481b7a9635b2c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition defines the finite family of numerical semigroups with a valid third-gap swap at a given genus and depth. It asks whether the family's cardinality is nondecreasing as the genus increases by one at the same depth.",
+      "credit": "José Miguel Serradilla-Merinero posed the question and reported the exhaustive counts through genus 32 in Remark 6.5 of arXiv:2612.26281v1.",
+      "motivation": "The counts in Remark 6.5 showed nondecrease over the computed range. The question asks whether the same inequality holds between successive genera at every fixed positive depth.",
+      "statement": "Prove that for every genus $g\\ge 3$ and every positive integer depth $r$, the tri-ordinarization counts satisfy\n$$\nt_{g,r}\\le t_{g+1,r}.\n$$",
+      "title": "Monotonicity of tri-ordinarization counts at fixed depth"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题定义了在给定亏格和深度下第三大空缺交换有效的数值半群所组成的有限族，并询问在保持深度不变时，亏格增加一是否会使其基数不减。",
+      "credit": "José Miguel Serradilla-Merinero 提出了这个问题，并在 arXiv:2612.26281v1 的注 6.5 中报告了对亏格不超过 32 的穷举计数。",
+      "motivation": "注 6.5 的计算结果显示，在已计算的范围内，计数随亏格增加而不减。这里问的是，在每个固定的正整数深度下，这一不等式是否对所有相邻亏格都成立。",
+      "statement": "证明对每个亏格 $g\\ge 3$ 和每个正整数深度 $r$，三阶普通化计数满足\n$$\nt_{g,r}\\le t_{g+1,r}.\n$$",
+      "title": "固定深度下三阶普通化计数的单调性"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-201401-B9AF-SerradillaMerineroTriOrdinarizationMonotonicity",
+  "review_scope": {
+    "boundary_cases": "The genus bound permits three gap witnesses and makes $g-2$ agree with ordinary subtraction. Equality at $m=g-2$ is allowed. The multiplicity contributes to the depth, so eligible semigroups have depth at least one. A positive depth may have count zero.",
+    "correspondence": {
+      "conclusion": "For each admissible $g$ and $r$, the count at genus $g$ is at most the count at genus $g+1$, with exactly the same depth $r$ on both sides.",
+      "correspondence": "The frozen target's SHA-256 matches the review context, and its bytes match the stored Lean statement and approved candidate. The stored English title, statement, source and assumptions match the frozen README. The stored Chinese title, statement, source and assumptions preserve the same mathematical conditions and credit. Both statements render the author's question as a request for proof on the natural domain.",
+      "definitions": "A numerical semigroup is a cofinite additive submonoid of the nonnegative integers. Genus is the gap count. Depth is the number of positive elements through $g-2$, inclusive, for a semigroup in the natural domain with valid $T_3$.",
+      "hypotheses": "Both genera use the natural-domain test $m\\le g-2$ with their own genus parameter and require the swap of the least positive member for the third-largest gap to be closed under addition. The comparison is universal for $g\\ge3$ and $r\\ge1$.",
+      "reviewer": "site-review-dbbI-Qr4fOEp0dfHvmjX5SGU4TzoRjTiujIALEBi70E",
+      "scope": "The first clause of Question 8.1 concerns monotonicity at fixed positive depth. The second clause concerns eventual stabilization at a fixed deficit below maximum depth.",
+      "source_statement": "The first question in Section 8, Question 8.1, p. 18 of arXiv:2612.26281v1 reads, “Is $t_{g,r}\\le t_{g+1,r}$ for all $g$ and $r$ (Remark 6.5)?” Section 6, pp. 13–14, supplies the domain and the count in equation (1)."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines the count and closed proposition in that file. The source definitions are in Section 2, Definition 2.2 and Section 6.",
+    "domains": "The carrier, gaps, multiplicity, genus, depth and count use the nonnegative integers. The outer comparison ranges over genera at least three and strictly positive integer depths. For each pair the family consists of semigroups as elements.",
+    "nonvacuity": "A gap $n$ forces one gap in each of the $\\lfloor n/2\\rfloor+1$ disjoint unordered summand pairs of $n$, so all gaps lie below $2g$. Thus the family at a fixed genus is finite. Theorem 6.4 gives count one at depth four in genera twelve and thirteen, so the comparison includes genuinely populated families.",
+    "preparer": "site-publication-247ae2a30c80fdf995e84855ff4481b7a9635b2c",
+    "reviewer": "site-review-dbbI-Qr4fOEp0dfHvmjX5SGU4TzoRjTiujIALEBi70E",
+    "source_sha256": "aee136e631c081d162ced010b8be7851b27308092e10087e1124f3b65b34495c",
+    "target_digest": "0c9e2c4d56832cb5cda15495516612b9a69c9c443333783bcf85b8eed57901ad"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Miguel Serradilla-Merinero"
+    ],
+    "locator": "Section 8, Question 8.1, first clause, p. 18.",
+    "path": "README.md",
+    "prior_credit": "José Miguel Serradilla-Merinero posed the fixed-depth monotonicity question and reported exhaustive counts through genus 32 in Remark 6.5.",
+    "revision": "247ae2a30c80fdf995e84855ff4481b7a9635b2c",
+    "sha256": "aee136e631c081d162ced010b8be7851b27308092e10087e1124f3b65b34495c"
+  },
+  "source_digest": "aee136e631c081d162ced010b8be7851b27308092e10087e1124f3b65b34495c",
+  "sources": {
+    "README.md": {
+      "sha256": "aee136e631c081d162ced010b8be7851b27308092e10087e1124f3b65b34495c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n\n\n/-- The complement of the additive submonoid in the nonnegative integers. -/\ndef serradillaGaps (S : AddSubmonoid ℕ) : Set ℕ :=\n  {n | n ∉ S}\n\n/-- Section 6 counts the positive members through genus minus two, inclusive. -/\ndef serradillaDepthSet (S : AddSubmonoid ℕ) (g : ℕ) : Set ℕ :=\n  {n | 0 < n ∧ n ≤ g - 2 ∧ n ∈ S}\n\n/-- Eligibility for the serradillaCount in Section 6. -/\ndef serradillaEligible (g r : ℕ) (S : AddSubmonoid ℕ) : Prop :=\n  ((serradillaGaps S).Finite ∧ (serradillaGaps S).ncard = g) ∧ (serradillaDepthSet S g).ncard = r ∧\n    ∃ m F1 F2 F3 : ℕ,\n      IsLeast {n : ℕ | 0 < n ∧ n ∈ S} m ∧ m ≤ g - 2 ∧\n      (F3 < F2 ∧ F2 < F1 ∧ F1 ∉ S ∧ F2 ∉ S ∧ F3 ∉ S ∧\n        ∀ n : ℕ, F3 < n → n ∉ S → n = F1 ∨ n = F2) ∧\n      (let T := insert F3 ((S : Set ℕ) \\ {m})\n       ∀ a b : ℕ, a ∈ T → b ∈ T → a + b ∈ T)\n\n/-- The number of serradillaEligible semigroups of genus g and depth r. -/\nnoncomputable def serradillaCount (g r : ℕ) : ℕ :=\n  Set.ncard {S : AddSubmonoid ℕ | serradillaEligible g r S}\n\n\n/-- Question 8.1, first clause, in arXiv:2612.26281v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ g r : ℕ, 3 ≤ g → 0 < r →\n    serradillaCount g r ≤ serradillaCount (g + 1) r\n",
+    "state": "preparing",
+    "target_digest": "0c9e2c4d56832cb5cda15495516612b9a69c9c443333783bcf85b8eed57901ad"
+  },
+  "target_id": "proposition"
+}

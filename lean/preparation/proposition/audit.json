@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Three distinct gaps require $g\\ge3$. The inclusive upper bound allows $m=g-2$ and includes $m$ in the depth set. The closure test includes equal summands and in particular the sum $F_3+F_3$.",
+      "clause": "eligibility-and-count",
+      "conclusion": "The eligible family at $(g,r)$ is exactly the family counted by $t_{g,r}$ in Section 6 and equation (1).",
+      "definitions": "The finite complement of exact size $g$ recovers a numerical semigroup of genus $g$. `IsLeast` fixes the least positive member. The depth set is exactly the positive members at most $g-2$. Three ordered gaps with exactly two above $F_3$ specify the third-largest gap. `Set.ncard` counts submonoids once each.",
+      "dependencies": "Section 2 and Definition 2.2 supply the semigroup and swap definitions. The natural-domain rule on p. 5 specializes to $k=3$. Section 6 supplies the eligible depth family and equation (1).",
+      "hypotheses": "The natural-domain condition for $k=3$ is $m\\le g-2$. The swap removes the positive member $m$ and inserts the gap $F_3$, keeping zero and preserving finiteness and size of the complement. Consequently the stated additive closure test is equivalent to the swapped set being a numerical semigroup.",
+      "nonvacuity": "If $n$ is a gap, each unordered pair $\\{a,n-a\\}$ for $0\\le a\\le n-a$ contains a gap by closure of $S$. These pairs are disjoint, including the singleton when $n$ is even. Hence $n\\ge2g$ would force more than $g$ gaps. Each semigroup is determined by a subset of the integers below $2g$, so the natural cardinality is a genuine finite count.",
+      "quantifiers": "For fixed natural $g,r$, the family ranges over additive submonoids of the nonnegative integers. The witnesses $m,F_1,F_2,F_3$ are natural numbers. The rank condition ranges over all gaps above $F_3$ and the closure condition covers every pair of members of the swapped set.",
+      "scope_and_credit": "Serradilla-Merinero defines this count. The English and Chinese assumptions both retain the cofinite additive submonoid, exact genus, least positive member, third-largest gap, inclusive depth bound and closure criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At $g=3$, eligibility would force $m=1$, which generates all of the nonnegative integers and contradicts genus three, so the left count is zero. For positive depths greater than the number of available positions in the relevant depth interval the family is empty. The proposition still quantifies over those depths.",
+      "clause": "fixed-depth-monotonicity",
+      "conclusion": "The Lean inequality has the same direction and unit genus increment as the first clause on p. 18. Both stored displays give $t_{g,r}\\le t_{g+1,r}$.",
+      "definitions": "Both sides use the same Section 6 count. At genus $g+1$, the inclusive bound is $(g+1)-2=g-1$, as required when the genus argument increases.",
+      "dependencies": "Question 8.1, first clause, p. 18 supplies the comparison. Section 6 determines its natural domain. Remark 6.5 supplies finite computational evidence and Theorem 6.4 supplies the maximum-depth example.",
+      "hypotheses": "Section 6 starts at $g=3$. Equation (1) uses $r\\ge1$, and an eligible semigroup always contributes its least positive element to the depth set. The domain places no additional upper restriction on the quantified positive depth.",
+      "nonvacuity": "For $g=12$ and $r=4$, Theorem 6.4 gives one eligible semigroup on each side because both genus 12 and genus 13 have maximum depth four.",
+      "quantifiers": "The frozen statement is universal over natural $g$ and $r$, conditional on $3\\le g$ and $0<r$. The same $r$ occurs in both counts. Both stored locales state the universal comparison on this domain.",
+      "scope_and_credit": "The first clause is attributed to José Miguel Serradilla-Merinero and recorded as open on 16 December 2026. The wording in both locales asks for proof, and the supporting references distinguish the definitions, the maximum-depth theorem and the observations through genus 32.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "54b3b36dc8dadbf07b176b5e9a215347d0db8a705a1f7227eeb52abd8c5df71d",
+  "repository": "lean4human/L4H-20261217-201401-B9AF-SerradillaMerineroTriOrdinarizationMonotonicity",
+  "reviewer_operation": "site-review-dbbI-Qr4fOEp0dfHvmjX5SGU4TzoRjTiujIALEBi70E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The PDF title page identifies José Miguel Serradilla-Merinero, the paper title, arXiv:2612.26281v1 and the date 16 December 2026. The first clause in the Open questions section, p. 18, asks, “Is $t_{g,r}\\le t_{g+1,r}$ for all $g$ and $r$ (Remark 6.5)?” Both stored locales express this as a request for proof, with the domain made explicit from Section 6. The six stored versioned PDF links and their English and Chinese locators agree with the paper. The primary link targets p. 18 and is marked `open-as-of` 2026-12-16 with Serradilla-Merinero as proposer. Section 2, p. 3, defines the underlying semigroup, genus and multiplicity. Definition 2.2, p. 4, gives the ordered gaps and swap, and p. 5 specifies its natural domain. Section 6, pp. 13–14, gives the genus restriction, positive depth and count in equation (1). Theorem 6.4, pp. 15–16, gives the unique maximum-depth example for $g\\ge12$. Remark 6.5, p. 16, reports exhaustive counts through genus 32 and observed monotonicity within the computed range. Its observation about total genus counts is conditional on both the fixed-depth inequality and the additional inequality for $E_g$. The stored registration and bilingual tags classify B9AF as an open question, consistent with the primary reference as of its v1 date.",
+  "source_digest": "aee136e631c081d162ced010b8be7851b27308092e10087e1124f3b65b34495c",
+  "target_id": "proposition"
+}
