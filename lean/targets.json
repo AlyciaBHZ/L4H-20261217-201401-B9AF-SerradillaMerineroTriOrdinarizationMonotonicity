@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-201401-B9AF-SerradillaMerineroTriOrdinarizationMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "0c9e2c4d56832cb5cda15495516612b9a69c9c443333783bcf85b8eed57901ad",
+      "source": {
+        "revision": "247ae2a30c80fdf995e84855ff4481b7a9635b2c",
+        "path": "README.md",
+        "sha256": "aee136e631c081d162ced010b8be7851b27308092e10087e1124f3b65b34495c",
+        "authors": [
+          "José Miguel Serradilla-Merinero"
+        ],
+        "locator": "Section 8, Question 8.1, first clause, p. 18.",
+        "prior_credit": "José Miguel Serradilla-Merinero posed the fixed-depth monotonicity question and reported exhaustive counts through genus 32 in Remark 6.5."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that for every genus $g\\ge 3$ and every positive integer depth $r$, the tri-ordinarization counts satisfy\n$$\nt_{g,r}\\le t_{g+1,r}.\n$$",
+          "title": "Monotonicity of tri-ordinarization counts at fixed depth",
+          "value": "Establish nondecrease in genus of the tri-ordinarization count at each fixed positive depth."
+        },
+        "zh": {
+          "statement": "证明对每个亏格 $g\\ge 3$ 和每个正整数深度 $r$，三阶普通化计数满足\n$$\nt_{g,r}\\le t_{g+1,r}.\n$$",
+          "title": "固定深度下三阶普通化计数的单调性",
+          "value": "证明三阶普通化计数在每个固定正深度下随亏格增加而不减。"
+        }
+      }
+    }
+  }
 }
