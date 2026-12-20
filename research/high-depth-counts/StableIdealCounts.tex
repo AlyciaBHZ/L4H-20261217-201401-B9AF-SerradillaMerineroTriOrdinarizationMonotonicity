@@ -1,0 +1,366 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\title{Counting the stable diagonals of the third-gap forest}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+
+We consider Question 8.1 of J. M. Serradilla-Merinero,
+\emph{Beyond quasi-ordinarization: swapping the multiplicity for a large gap},
+arXiv:2612.26281v1. The stability clause was already proved in
+Lean4Human topic 2C3E, PR 2, using the threshold $6j+18$ from
+Trureturing revision \texttt{f756fd7a6fd9869b09ad875b9114a42b6a8d663d}.
+We evaluate the constants by normalizing the odd gap set. The construction
+uses the parity reduction of the proof of Theorem 6.4 and the
+corresponding high-ordinarization classification cited there.
+
+\begin{theorem}
+Let $h\ge1$ and $g\ge6h+12$. Then $t_{g,\lfloor g/2\rfloor-1-h}$
+is the number $C_h$ of pairs $(\Omega,I)$ with the following properties.
+The numerical semigroup $\Omega$ has genus $h$,
+$0\in I\subseteq\mathbb N_0$, $I+\Omega\subseteq I$, and at least
+one of the first two positive elements of $I$ lies outside $\Omega$.
+\end{theorem}
+
+\begin{proof}
+Let $S$ have the indicated genus and depth. Its ordinarization number is
+at least $\lfloor g/2\rfloor-1-h\ge(g+2)/3$.
+Indeed $3(\lfloor g/2\rfloor-1-h)-(g+2)\ge0$ for even $g\ge6h+12$
+and odd $g\ge6h+13$. By Bras-Amor\'os, arXiv:1203.5000v1,
+Lemmas 2 and 11, the ordinarization number is at most $\lfloor g/2\rfloor$
+and all members through $g$ are even. Put $\Omega=\{u:2u\in S\}$.
+There are $h$ gaps of $\Omega$
+through $D=\lfloor g/2\rfloor-1$. For each $v\in[2h,D]$,
+the $v+1$ numbers $0,\ldots,v$ cannot all lie in the union of
+the gaps and their reflections across $v/2$. Thus $v$ is a sum of
+two members. Among $1,\ldots,h+1$ at least one integer belongs to
+$\Omega$, so its multiplicity $m$ is at most $h+1$. Since
+$D-2h+1\ge h+6$, the interval contains $m$ consecutive integers
+starting at $2h$. Repeated addition of $m$ then gives every integer
+at least $2h$.
+
+Write $H=\{u:2u+1\notin S\}$ and $M=\max H$. Then $|H|=g-h$.
+Set
+\[
+ I=\{M-u:u\in H\}\cup\{v:v>M\}.
+\]
+It contains zero. Subtracting members of $\Omega$ from a member of $H$
+stays in $H$ whenever nonnegative, so $I+\Omega\subseteq I$.
+In particular $\Omega\subseteq I$. If $p=|\mathbb N_0\setminus I|$,
+then $M=g-h+p-1$.
+
+Conversely, given such an ideal (temporarily ignoring its first two
+positive elements), set $M=g-h+p-1$ and
+$H=\{M-i:i\in I,\ i\le M\}$. All holes of $I$ are below $2h\le M$.
+Take the evens of $S$ from $2\Omega$ and its odd gaps from $2H+1$.
+The odd members have indices at least $M-2h+1\ge g-3h$,
+so they exceed $g$ and their pairwise sums lie in $2\Omega$.
+Mixed sums are covered by the ideal condition. Thus $S$ is closed
+and the genus and depth have the required values. These operations
+are mutually inverse.
+
+Let $a<b$ be the first positive elements of $I$ and $m$ the multiplicity
+of $\Omega$. Since $b\le 2h+1$, the three largest gaps of $S$ are
+$2M+1$, $2(M-a)+1$, $2(M-b)+1$, all greater than $g$.
+The multiplicity of $S$ is $2m$. Removing it preserves closure.
+Restoring the third gap can only cause failure by reaching one of
+the first two gaps with an added even element. Indeed a sum with
+another odd member or itself lies in the even tail. The forbidden
+differences in the half-scale are $b$ and $b-a$, which must both
+avoid $\Omega\setminus\{0,m\}$. If both $a,b$ belong to $\Omega$,
+then $b>m$ violates the test. Otherwise, if $a<m$, then $b\le m$
+since $m\in I$. If $a=m$ and $b\notin\Omega$, then $b<2m$
+since $2m\in I$. Both cases pass the test.
+\end{proof}
+
+\section{Adjacent genera}
+For even $g$ in the range of the theorem the adjacent count at the
+same depth is equal. For odd $g$ with $g+1\ge6(h+1)+12$ the comparison
+is exactly $C_h\le C_{h+1}$. Direct enumeration gives, for $1\le h\le12$,
+\[
+1,5,17,56,175,554,1638,4786,14029,40502,114871,326586.
+\]
+In particular the odd-to-even comparison holds throughout this range
+for $h\le11$ subject to the displayed genus bound.
+The accompanying program enumerates semigroups by removing a minimal
+generator above the Frobenius number. Each child has a unique parent
+obtained by restoring its largest gap. A generator above the Frobenius
+number $F$ is at most $F+m$ since otherwise one may subtract $m$.
+For each semigroup the program examines all subsets of its gaps as
+possible holes of $I$, checking downward closure under subtraction
+and both versions of the third-gap test. At $h=1$ the two possible
+ideals are $\mathbb N_0$ and $\mathbb N_0\setminus\{1\}$.
+Only the first qualifies, in agreement with Theorem 6.4.
+
+\section{Eventual growth of the stable values}
+
+Our comparison uses the partial injection and weighted Kunz word
+method of M. Liu, \emph{Genus monotonicity for numerical semigroups},
+arXiv:2611.38230v3, especially the use of two target positions in
+Proposition 5.2. Here each letter also records the ideal coordinate.
+The bounds below count such pairs with their third-gap restriction.
+
+\begin{theorem}
+As $h$ tends to infinity, $C_{h+1}\ge(2-o(1))C_h$.
+In particular, the fixed-depth comparison from odd genus $g$ to
+$g+1$ is strict if $h=\lfloor g/2\rfloor-1-r$ is sufficiently large
+and $g+1\ge6(h+1)+12$.
+\end{theorem}
+
+Write $m$ for the multiplicity of $\Omega$. For residues
+$1\le i<m$ let $i+mk_i$ and $i+mr_i$ be the first members of
+$\Omega$ and $I$ in that residue. Then $k_i\ge1$, $0\le r_i\le k_i$,
+$h=\sum k_i$, and, writing $u=(i+j)\bmod m$ and
+$\epsilon=\lfloor(i+j)/m\rfloor$, closure is exactly
+\[
+ k_u\le k_i+k_j+\epsilon,\qquad r_u\le r_i+k_j+\epsilon,
+\]
+where $k_0=r_0=0$. Indeed each residue consists of a full tail,
+and it suffices to add its least members.
+
+Call a word small if $k_i\le3$ and $r_i\le2$ throughout.
+Appending either $(1,0)$ or $(1,1)$ gives a valid word at
+multiplicity $m+1$. Sums below $m$ keep their old tests.
+Sums equal to $m$ reach a coordinate at most one, and sums at least
+$m+1$ satisfy both tests by the carry. The first-two-elements
+condition holds exactly when some $r_i=0$, or, if none is zero,
+the first coordinate $r_i=1$ occurs strictly before the first
+$k_i=1$ (use index $m$ for a missing occurrence). This follows by
+examining $I$ below $m$ and then in $[m,2m]$. Hence both extensions
+preserve the condition, and deleting the last letter recovers the input.
+
+Already the words on $1\le k\le2$, $0\le r\le1$ beginning with
+$(1,0)$ give at least a constant times $(1+\sqrt3)^h$ admissible
+pairs. All closure tests hold, and after the first letter the
+generating function is $1/(1-2x-2x^2)$.
+
+\subsection{Bounding the exceptional words}
+Set $z=367/1000>1/(1+\sqrt3)$ and weight a letter by $z^k$.
+We show that the sum of weights of all words outside the small class
+is finite, even without testing the first two positive elements.
+Put $c_i=\max(k_i,r_i+1)$, $q=\max c_i\ge4$, and take $p$ last with
+$c_p=q$. If $k_p=q$ call the constraint type K. Otherwise
+$k_p=r_p=q-1$ and call it type R.
+
+Let $A_d$ be the alphabet with $1\le k\le d$ and
+$0\le r\le\min(k,d-1)$. Pair the positions left of $p$ by reflection
+$i+j=p$, and those right of $p$ by $i+j=m+p$. On the left put
+$d=q$, on the right $d=q-1$. Both letters lie in $A_d$.
+The necessary pair tests for letters $(k,r),(l,s)$ are
+\[
+ K_d:\ k+l\ge d,\qquad
+ R_d:\ \min(k+s,l+r)\ge d-1
+\]
+according to the type at $p$. For the ordered letter pairs allowed
+by each test, direct summation of $z^{k+l}$ gives the following
+strict upper bounds, also checked in the accompanying rational script:
+\[
+ R_3<0.991^2,\quad K_4<0.852,\quad R_4<0.607,\quad R_5<0.318.
+\]
+Here each symbol denotes the sum for that test. For $K_d$ with
+$d\ge5$ and $R_d$ with $d\ge6$, a common upper bound is
+$\sum_{k,l\ge1,\ k+l\ge5}(k+1)(l+1)z^{k+l}<0.652$.
+Unpaired middle letters cost at most
+$\sum_{k\ge1}(k+1)z^k$. Thus, except for type K at $q=4$,
+the sum over the two side lengths is uniformly bounded by geometric
+series. The distinguished letter costs at most $(q+1)z^{q-1}$,
+summable in $q$.
+
+\subsection{Two reflections for the remaining class}
+
+Suppose $k_p=4$, $q=4$. Write $N=m-1-p$ for the right length
+and index that segment by $1,\ldots,N$.
+Let $l$ be the last local position with $c_{p+l}=3$, or zero if
+none exists. The final $N-l$ letters are in $A_2$.
+Everywhere on the right we have the $K_3$ reflection
+$i\mapsto N+1-i$. On the first $L=\max(0,l-p-1)$ positions we
+also have the reflection $i\mapsto L+1-i$ with test $K_3$ or $R_3$,
+according to the letter at $p+l$. Indeed the two original indices
+then sum to $p+l$, with no carry.
+
+Ignore fixed points of either reflection, keeping their vertices.
+The graph of the two partial matchings is a union of alternating
+paths, since alternating two reflections translates by a nonzero
+integer and so cannot give a cycle. Except at most two fixed points,
+vertices in the first $L$ positions have both edges and all others
+are endpoints with their incident edge of type $K_3$.
+
+For a test $U$ let $T_U$ have entries
+$z^{(k_i+k_j)/2}$ for allowed pairs of letters in $A_3$, zero
+otherwise. Put $A=T_{K_3}$ and let $B$ denote the second matrix.
+For a set of letters $D$ let $e_D$ have entries $z^{k_i/2}$
+on $D$, zero elsewhere. Along a path, dropping interior alphabet
+restrictions gives the scalar product of the endpoint vectors with
+the intervening matrices in order. Each letter thus receives its
+weight exactly once.
+
+Put $a=2z$, $b=3z^2+3z^3$, $c=2z^2$. Separating letters of weight
+exponent one from the others, the nonzero eigenvalues of $A$ satisfy
+$x^2=bx+ab$, since just the pairs of two exponent-one letters are
+forbidden. Hence $\|A\|_2<0.991$, and $\|B\|_2<0.991$ also, by the
+same calculation or by the Frobenius norm bound for $R_3$.
+For $(D,x,u)=(A_3,b,1.07)$ or $(A_2,c,0.8)$ we have
+\[
+ \|Ae_D\|_2^2=ax^2+b(a+x)^2<u^2.
+\]
+For two such triples with parameters $(x,u),(y,v)$, also
+$e_D^{\mathsf T}Ae_{D'}=a(x+y)+xy<uv$.
+All bounds are rational after squaring.
+
+On each path with at least two edges, absorb a first-reflection edge
+at each ordinary endpoint and bound the remaining matrix norms
+multiplicatively. A single first-reflection edge satisfies the
+two-endpoint bound directly. Fixed-point exceptions cost a bounded
+factor in total, including isolated vertices. Every second-reflection
+edge still gives its norm factor, since only first-reflection edges
+were absorbed. Thus the right segment costs at most a universal
+constant times
+\[
+ 1.07^{p+1}\,0.8^{N-l}\,0.991^{\lfloor L/2\rfloor}.
+\]
+Indeed $l-L\le p+1$ and the number of second-reflection edges is
+$\lfloor L/2\rfloor$. There are at most two choices of test at $l$.
+The left segment costs $O(0.852^{(p-1)/2})$. Summing over $N-l$
+is geometric, summing the last factor over $l$ costs $O(p+1)$,
+and the sum over $p$ converges because $0.852\cdot1.07^2<1$.
+
+The exceptional words at genus $h$ consequently number $O(z^{-h})$.
+As $z^{-1}<1+\sqrt3$, these are $o(C_h)$. The two disjoint
+extensions of the remaining pairs prove the growth assertion.
+This leaves open the comparison when the genus is below the parity
+threshold, and the bound here does not specify the first $h$ from
+which strict growth holds.
+
+
+\section{Strict growth for every positive index}
+
+\begin{theorem}
+$C_{h+1}>C_h$ for every $h\ge1$. Consequently
+$t_{g,r}<t_{g+1,r}$ for odd $g$, $h=\lfloor g/2\rfloor-1-r\ge1$
+and $g+1\ge6(h+1)+12$.
+\end{theorem}
+
+This section gives a computer-assisted proof. Write $G_h$ for the
+admissible small class and $B_h=C_h-G_h$, using counts in both cases.
+Appending $(2,0)$ or $(2,1)$ works as well as the two extensions
+above. The new coordinate $k=2$ is allowed even for a sum equal to
+the old multiplicity. The four final letters distinguish the images.
+Thus $G_{h+1}\ge2G_h+2G_{h-1}$ for $h\ge2$.
+Here $G_1=1$ and $G_2=5$, since at genus two the ordinary semigroup
+has three admissible ideals and the semigroup with gaps $1,3$ has two.
+All are small. Set $z_0=(\sqrt3-1)/2$. For $h=3,4$ the quantities
+$(G_h+2G_{h-1})z_0^h$ are bounded below by $22z_0^3$ and $58z_0^4$,
+both greater than one. Thereafter each is at least a weighted average
+of the preceding two, with weights $2z_0,2z_0^2$.
+It suffices to show $B_h z_0^h<1$ for $h\ge3$.
+The two smaller comparisons follow directly from the table.
+
+\subsection{A generating function for the exceptional class}
+We describe the upper bound implemented in
+\texttt{StableAllBounds.py}. All letter series now use $z^k$
+with $z=366026/10^6>z_0$, retaining the exponent modulo 128.
+For one reflection with pair series $a$ and fixed-point series $b$
+the sum over all segment lengths is $(1+b)/(1-a)$. Here $b$
+tests the letter against itself. For $4\le q\le10$ outside type K
+at $q=4$, multiply the left and right segment sums by the pivot
+series $qz^q$ for type K, or $z^{q-1}$ for type R.
+
+For type K at level four let $a,b$ denote the pair and fixed-point
+series for $K_4$. Mark the position $p$ by $t^p$. Reduce by
+$t^3=at$ and apply the linear functional $(1,t,t^2)\mapsto(0,1,b)$,
+then multiply by $4z^4$. This gives the weight of the first $p-1$
+letters and the distinguished letter, since increasing $p$ by two
+adds a pair. If no right letter has level three, the right side
+contributes $(1+2z^2)/(1-8z^3-4z^4)$.
+
+Otherwise put $X=A_3$, $Y=A_2$ and fix the type of the rightmost
+level-three letter. Let $P$ be the subset of $X$ of that level and
+type. Write $W_j(U,V)$ for the series of an alternating path on
+$2j$ vertices beginning and ending with the primary test $K_3$ on
+its edges and with endpoint alphabets $U,V$. Write $F_j(U)$ for a
+path on $j$ vertices starting in $U$, testing the last vertex against
+itself with the $j$th test (primary for odd $j$). All other letters
+range over $X$. These series follow by adding one letter at a time
+and summing over compatible neighbors.
+
+Consider a reflected block of endpoints with each pair assigned
+$W_j$ and each self-pair assigned $F_j$. For endpoint patterns
+$Y^*$, $X^*$ and $Y^*P X^*$ respectively, marking each $X$ position
+by $t$, the three sums are
+\[
+ U_j=\frac{1+F_j(Y)}{1-W_j(Y,Y)},\qquad
+ V_j=\frac{1+tF_j(X)}{1-t^2W_j(X,X)},
+\]
+\[
+ D_j=\frac{F_j(P)+W_j(Y,P)U_j+tW_j(P,X)V_j}{1-tW_j(Y,X)} .
+\]
+The last formula strips outer $Y,X$ pairs until $P$ is central or
+paired with a single endpoint.
+
+If $l\le p+1$ there is just one reflection on the right. Reading
+backwards gives $Y^{N-l}P X^{l-1}$, with the missing $p-l+1$
+marks supplied by the geometric series in $t$. Thus use
+$D_1/(1-t)$. For $l>p+1$ write $d=p+N-l+1$ and
+$N=kd+s$ with $0\le s<d$. The final $d$ vertices, read backwards,
+have endpoint pattern $Y^{N-l}P X^p$. Starting at endpoint $\mu$
+in this order, the alternating path visits original positions
+\[
+ N+1-\mu,\quad\mu,\quad N+1-\mu-d,\quad\mu+d,\ldots .
+\]
+For $\mu\le s$ it ends at endpoint $s+1-\mu$ after $2(k+1)$
+vertices, and otherwise at $s+d+1-\mu$ after $2k$ vertices.
+A self-pair stops halfway with the corresponding loop test.
+This gives two consecutive reflected blocks. Splitting before or
+after $P$ contributes
+\[
+ \sum_{k\ge1}\left(U_{k+1}D_k+D_{k+1}(V_k-1)\right).
+\]
+The second block must be nonempty, accounting for the subtraction.
+This sum also allows $N=d$, already covered by $l=p+1$.
+Counting the boundary twice is harmless for an upper bound.
+
+\subsection{Tail bounds and integer verification}
+For $q\ge11$ each side requires exponent sum at least nine per
+pair. With total exponent $n$ the unrestricted count is
+$(n-1)(n+1)(n+6)/6$ by summing $(i+1)(n-i+1)$ over $1\le i<n$.
+Successive weighted terms from $n=9$ on have ratio below $1/2$.
+Together with the unrestricted single-letter bound this puts each
+segment sum below three. The high-level tail is therefore at most
+$9\sum_{q\ge11}(qz^q+z^{q-1})<0.01$.
+
+For $k\ge120$ the two matrices have norms below $0.966$ and
+$0.986$ at this smaller $z$, with product below $\rho=0.954$.
+An endpoint vector, including one with a loop restriction, has
+squared norm below $1.3$. Put $M_k=1.3\rho^{\lfloor(k-1)/2\rfloor}$.
+The path estimates above give $F_j\le M_k$ and $W_j\le M_k^2$
+for $j=k,k+1$, by pairing successive matrix factors. The left
+segment at fixed $p$ has weight at most one. Each $d\ge2$ allows
+$d-1$ choices of $p$ and $d$ choices of $s$. Hence the tail for
+both types together is bounded by
+\[
+ 8z^4\sum_{k\ge120}\frac{2M_k^2}{(1-M_k)^3}<0.10 ,
+\]
+using the largest $M_k$ in the denominator and two copies of a
+geometric series with ratio $\rho^2$ in the numerator.
+
+The remaining finite computation uses nonnegative coefficient sums
+folded modulo 128, so a single coefficient times $z^h$ never exceeds
+its residue sum. Running \texttt{python3 -B StableAllBounds.py} with
+assertions enabled gives largest numerator $754701154048030$
+at residue 32 with denominator $2^{50}$, below $0.68$.
+The program rounds products upward at scale $2^{50}$.
+The packed digits use base $2^{128}$ and the sum of the digits of
+each stored series is checked below $2^{63}$. A raw product thus
+has digit sum below $2^{126}$ before rounding, so circular convolution
+modulo $2^{128\cdot128}-1$ cannot carry across digits.
+Geometric series are doubled until the residual ratio has total
+mass at most $10^{-4}$. Keeping its first three powers leaves at most
+$2\cdot10^{-12}$ times the preceding partial mass, added with upward
+rounding to every residue. The only subtraction removes a known
+empty word. Thus $B_hz_0^h<0.68+0.01+0.10=0.79$ for every $h$,
+as needed. This proves the comparison in the high-depth range.
+
+\end{document}
